@@ -5,6 +5,20 @@ All notable changes to claudget. Format loosely follows
 [SemVer](https://semver.org/). Downloads for each release are on the
 [Releases page](https://github.com/manankapoor23/claudget/releases).
 
+## [0.3.10] — 2026-12-25
+
+### Security
+
+- **Electron 42.11.18.** Stops trusting the compromised eMudhra intermediate
+  certificates. A build setting had kept packaging the older Electron; it now
+  follows the installed version, and a test checks the two match.
+- Up-to-date Vite, Next.js (website), zod, tar and other build tools.
+
+### Fixed
+
+- Moving to zod 4 would have reset your other settings whenever you changed
+  one. Caught before release; settings changes now touch only what you change.
+
 ## [0.3.9] — 2026-11-05
 
 ### Added
@@ -355,6 +369,7 @@ All notable changes to claudget. Format loosely follows
 - Stays on top across **every macOS Space** and over fullscreen apps (runs as a menu-bar accessory).
 - Guard against an IPC send to a disposed renderer frame on reload/close.
 
+[0.3.10]: https://github.com/manankapoor23/claudget/releases/tag/v0.3.10
 [0.3.9]: https://github.com/manankapoor23/claudget/releases/tag/v0.3.9
 [0.3.8]: https://github.com/manankapoor23/claudget/releases/tag/v0.3.8
 [0.3.7]: https://github.com/manankapoor23/claudget/releases/tag/v0.3.7
