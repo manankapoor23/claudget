@@ -104,7 +104,20 @@ export type WidgetConfig = z.infer<typeof WIDGET_CONFIG_SCHEMA>;
 
 export const DEFAULT_CONFIG: WidgetConfig = WIDGET_CONFIG_SCHEMA.parse({});
 
-const PARTIAL_SCHEMA = WIDGET_CONFIG_SCHEMA.partial();
+/**
+ * Every field optional and with its default removed, for patches and for
+ * salvaging a hand-edited file field by field. zod 4 applies a field's default
+ * even inside `.partial()`, so `WIDGET_CONFIG_SCHEMA.partial()` turned a patch
+ * of `{ compact: true }` into every default: saving one setting reset the rest.
+ */
+const PARTIAL_SCHEMA = z.object(
+  Object.fromEntries(
+    Object.entries(WIDGET_CONFIG_SCHEMA.shape).map(([key, field]) => [
+      key,
+      (field instanceof z.ZodDefault ? field.unwrap() : field).optional(),
+    ]),
+  ),
+) as unknown as z.ZodType<Partial<WidgetConfig>>;
 export type WidgetConfigPatch = Partial<WidgetConfig>;
 
 /**

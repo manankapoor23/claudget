@@ -35,6 +35,7 @@
     "typescript-eslint": "^8.71.1"
   },
   "overrides": {
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "tar": "^8.2.1"
   }
 }

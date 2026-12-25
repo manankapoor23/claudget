@@ -123,3 +123,19 @@ describe('resetNudge', () => {
     expect(mergeConfig(DEFAULT_CONFIG, { resetNudge: false }).resetNudge).toBe(false);
   });
 });
+
+describe('patches touch only the fields they name', () => {
+  it('keeps every other setting when one changes', () => {
+    const base = { ...DEFAULT_CONFIG, theme: 'dark' as const, notchLine: false, opacity: 0.6 };
+    const merged = mergeConfig(base, { compact: true });
+    expect(merged).toEqual({ ...base, compact: true });
+  });
+  it('still fills in defaults for fields a saved file lacks', () => {
+    const c = resolveConfig({ theme: 'dark' });
+    expect(c).toEqual({ ...DEFAULT_CONFIG, theme: 'dark' });
+  });
+  it('salvages valid fields from a file with a bad one, without inventing others', () => {
+    const c = resolveConfig({ theme: 'dark', opacity: 99, notchLine: false });
+    expect(c).toEqual({ ...DEFAULT_CONFIG, theme: 'dark', notchLine: false });
+  });
+});
